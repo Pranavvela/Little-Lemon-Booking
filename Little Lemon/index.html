@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Lemon - Book a Table</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div style="display: flex; align-items: center;">
+            <div class="logo">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1df7d6ca-8893-452a-9f71-9bc16bb097a8.png" alt="Little Lemon restaurant logo featuring a lemon with green leaves" class="logo-img">
+                <h1>Little Lemon</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="book.html">Book</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="hero-section">
+        <div class="hero-content">
+            <h2>Reserve Your Table</h2>
+            <p>Experience our authentic Mediterranean cuisine in the heart of Chicago</p>
+        </div>
+    </div>
+    
+    <div class="food-showcase" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0;">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4ef9e6f9-94ee-42ef-add7-b1eab10042be.png" alt="Fresh Greek salad with feta cheese and olives">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ffb808f8-a1be-499a-80d2-0590acc1fdb9.png" alt="Perfectly grilled Mediterranean sea bass">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c5227688-10f6-4851-85c1-4828a0b30a81.png" alt="Traditional baklava pastry with nuts and honey">
+    </div>
+
+    <div class="container">
+        <form id="bookingForm" class="booking-form">
+            <h2 class="form-title">Book Your Dining Experience</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <select id="guests" class="form-control" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6">6 People</option>
+                        <option value="7">7 People</option>
+                        <option value="8">8 People</option>
+                        <option value="9">9+ People</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">Time</label>
+                    <select id="time" class="form-control" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="11:30">11:30 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="12:30">12:30 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="13:30">1:30 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="17:30">5:30 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="18:30">6:30 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="19:30">7:30 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="20:30">8:30 PM</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="occasion">Occasion (Optional)</label>
+                <select id="occasion" class="form-control">
+                    <option value="" selected>None</option>
+                    <option value="birthday">Birthday</option>
+                    <option value="anniversary">Anniversary</option>
+                    <option value="business">Business Dinner</option>
+                    <option value="date">Date Night</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="notes">Special Requests (Optional)</label>
+                <textarea id="notes" class="form-control" rows="3"></textarea>
+            </div>
+            
+            <button type="submit" class="btn">Reserve Table</button>
+        </form>
+    </div>
+    
+    <div id="confirmationModal" class="confirmation-modal">
+        <div class="modal-content">
+            <h3>Reservation Confirmed!</h3>
+            <p>Thank you for booking with Little Lemon.</p>
+            
+            <div class="reservation-details">
+                <p><strong>Name:</strong> <span id="confName"></span></p>
+                <p><strong>Date & Time:</strong> <span id="confDateTime"></span></p>
+                <p><strong>Guests:</strong> <span id="confGuests"></span></p>
+                <p><strong>Reservation #:</strong> <span id="confNumber"></span></p>
+                <p id="confOccasion"></p>
+            </div>
+            
+            <button id="closeModal" class="btn close-modal">Close</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Little Lemon. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
